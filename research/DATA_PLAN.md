@@ -1,6 +1,6 @@
 # Datos disponibles y límites de inferencia
 
-Consulta y descarga: 2026-11-10. Se guardan perfiles y muestras pequeñas en `research/data/`; los CSV completos están en `data/raw/` (ignorados por Git). El catálogo [sources.json](sources.json) registra URL, licencia, huella y estado. Atribución de los datos externos: Oficina de Estudios y Políticas Agrarias, con información del Servicio Nacional de Aduanas para COMEX, licencia Creative Commons Attribution indicada en sus catálogos.
+Consulta y descarga: 2026-11-10. Se guardan perfiles y muestras pequeñas en `research/data/`. Desde el 2026-11-16 se incluyen los dos CSV completos comprimidos sin modificaciones en `research/data/archives/`, para trasladarlos mediante Git; las copias descomprimidas en `data/raw/` siguen ignoradas. El catálogo [sources.json](sources.json) registra URL, licencia y huellas de originales y archivos comprimidos. Atribución de los datos externos: Oficina de Estudios y Políticas Agrarias, con información del Servicio Nacional de Aduanas para COMEX, licencia Creative Commons Attribution indicada en sus catálogos.
 
 ## Datos ya presentes en el proyecto
 
@@ -94,7 +94,19 @@ Todo parámetro debe marcarse `observed`, `estimated`, `literature` o `scenario`
 
 ## Regenerar los perfiles
 
-Las URL exactas están en `sources.json`. Descargar sin alterar nombres a `data/raw/` (por ejemplo `curl -fL URL -o data/raw/odepa-wholesale-2025.csv`) y verificar primero SHA-256 contra el catálogo. Si la fuente cambia, guardar nueva versión y registrar decisión; no sobrescribir silenciosamente.
+En un clon nuevo, recuperar los CSV completos incluidos en Git sin volver a descargarlos. El bloque rechaza sobrescribir archivos existentes; si ya están extraídos, ejecutar directamente `check`:
+
+```sh
+mkdir -p data/raw
+(
+  set -eC
+  gzip -dc research/data/archives/odepa-wholesale-2025.csv.gz > data/raw/odepa-wholesale-2025.csv
+  gzip -dc research/data/archives/odepa-imports-2025.csv.gz > data/raw/odepa-imports-2025.csv
+)
+python3 tools/research.py check
+```
+
+Las URL originales están en `sources.json` por si se necesita otra descarga. Verificar siempre SHA-256 contra el catálogo. Si la fuente cambia, guardar nueva versión y registrar decisión; no sobrescribir silenciosamente.
 
 ```sh
 python3 tools/profile_odepa.py wholesale data/raw/odepa-wholesale-2025.csv --output runs/wholesale-profile.json

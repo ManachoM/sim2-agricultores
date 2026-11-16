@@ -29,3 +29,5 @@ python3 tools/research.py snapshot --config sim_config_files/sim_config_1.json -
 La rama de continuidad parte de `main`; las variantes paralelas permanecen en `main-parallel` y `main-parallel-credit`. Sus SHA están en [baseline.json](research/baseline.json). El autor conserva en Ubuntu 24 los terrenos de O'Higgins y otros datos y decisiones sin commit: Git es un snapshot parcial del paquete experimental. Primero se respaldará ese trabajo local y se identificarán las entradas efectivas. No se creó una etiqueta que afirme una certificación inexistente.
 
 El entorno de contenedores cubre inicialmente la variante secuencial. Las nuevas capas M0/M1/M2 son un protocolo de investigación, todavía no una implementación.
+
+Los dos CSV ODEPA 2025 completos están incluidos como `.csv.gz` en `research/data/archives/`. Para usarlos en la workstation, seguir la [extracción sin sobrescrituras](research/DATA_PLAN.md#regenerar-los-perfiles). Los datos originales y PostgreSQL del equipo Ubuntu se conservan por separado.

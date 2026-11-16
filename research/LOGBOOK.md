@@ -30,6 +30,13 @@
 - Se registró D012 y se actualizaron evaluación, plan, catálogo de baseline y guía de traslado. Las observaciones de código/datos Git quedan limitadas a la versión inspeccionada.
 - F0 comienza con respaldo completo del directorio Ubuntu, sus cambios locales y archivos ignorados/no rastreados, más exportación PostgreSQL. La continuidad se preparará en un clon separado; no se reemplazarán datos originales para hacer pasar el check del snapshot Git.
 
+## 2026-11-16 — Subida para la workstation, sin coautor
+
+- Solicitud del autor: subir los cambios a Git sin coautor para cargarlos en la workstation con los datos.
+- Los tres commits de preparación ya estaban publicados y no contienen trailers de coautoría. Se mantiene únicamente la autoría Git configurada del usuario.
+- Se agregaron los dos CSV ODEPA 2025 completos como gzip en `research/data/archives/`, con atribución y huellas en `sources.json`. La descompresión reproduce exactamente los SHA-256 originales; no se transformaron los registros.
+- Se documentó la extracción con rechazo de sobrescrituras. Las copias descomprimidas, salidas locales y credenciales siguen fuera de Git. Los datos originales OH y PostgreSQL permanecen en Ubuntu y no se han inspeccionado desde este equipo.
+
 ## Plantilla de sesión
 
 - Fecha y responsable:

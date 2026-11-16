@@ -18,7 +18,9 @@
       "transform_script": "tools/profile_odepa.py",
       "spatial_resolution": "market_by_reported_origin",
       "temporal_resolution": "reported_date",
-      "uncertainty": "Incomplete market coverage / unknown metropolitan allocation; original units preserved"
+      "uncertainty": "Incomplete market coverage / unknown metropolitan allocation; original units preserved",
+      "archive_path": "research/data/archives/odepa-wholesale-2025.csv.gz",
+      "archive_sha256": "29f77130aecc1d12ab4e911ef1282991261738a73d1226b4c6ae6bef6a454fdf"
     },
     {
       "id": "odepa_imports_2025",
@@ -37,7 +39,9 @@
       "transform_script": "tools/profile_odepa.py",
       "spatial_resolution": "national_by_origin_country",
       "temporal_resolution": "monthly",
-      "uncertainty": "Incomplete market coverage / unknown metropolitan allocation; original units preserved"
+      "uncertainty": "Incomplete market coverage / unknown metropolitan allocation; original units preserved",
+      "archive_path": "research/data/archives/odepa-imports-2025.csv.gz",
+      "archive_sha256": "b687db482e0bb491be949f4d30ed67074374c240b387d3fa1f77d7f93dc472d1"
     },
     {
       "id": "ine_hortalizas",
